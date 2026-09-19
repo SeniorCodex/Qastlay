@@ -8,7 +8,6 @@ import '../../../../../common/widgets/login_signup/social_buttons.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/constants/text_strings.dart';
 import '../../../../../utils/functions/helper_function.dart';
-import '../verify_email.dart';
 
 class SignupForm extends StatelessWidget {
   const SignupForm({
@@ -28,7 +27,7 @@ class SignupForm extends StatelessWidget {
             ///firstName
             Expanded(
               child: TextFormField(
-                validator: (value)=>CustomValidation.validateEmptyText('First name', value),
+                validator: (value)=> CustomValidation.validateEmptyText('First name', value),
                 controller: controller.firstName,
                 decoration: const InputDecoration(
                     labelText: CustomTexts.firstName,

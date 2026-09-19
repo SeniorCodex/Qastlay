@@ -8,86 +8,102 @@ import '../../../../common/widgets/custom_shapes/container/search_container.dart
 import '../../../../common/widgets/layouts/grid_layout.dart';
 import '../../../../common/widgets/products/products_cart/product_cart_vertical.dart';
 import '../../../../common/widgets/texts/section_heading.dart';
-import '../../../../utils/constants/image_strings.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../models/home_view_model.dart';
-import '../all_products/all_products.dart';
+import '../all_products/all_popular_product.dart';
+import '../search/search.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
+    final HomeViewModel controller = Get.put(HomeViewModel());
+
     return Scaffold(
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              ///header
-               const PrimaryHeaderContainer(
-                child: Column(
-                  children: [
-                    /// Appbar
-                    CustomHomeAppbar(),
-                    SizedBox(height: CustomSizes.spaceEtwSections),
-                    /// Searchbar
-                    SearchContainer(text: 'Search in Store'),
-                    SizedBox(height: CustomSizes.spaceEtwSections),
-                    /// Heading
-                    Padding(
-                      padding: EdgeInsets.only(left: CustomSizes.defaultSpace),
-                      child: Column(
-                        children: [
-                          SectionHeading(
-                            title: 'Popular Categories',
-                            showActionButton: false,
-                            textColor: Colors.white,
-                          ),
-                          SizedBox(height: CustomSizes.spaceBtwItems),
-                        ],
-                      ),
-                    ),
-                    ///Categories
-                    HomeCategories(),
-                    SizedBox(height: CustomSizes.spaceEtwSections),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(CustomSizes.defaultSpace),
-                child: Column(
-                  children: [
-                    const PromoSlider(
-                      banners: [
-                        CustomImages.banner1,
-                        CustomImages.banner1,
-                        CustomImages.banner1,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Header area
+            PrimaryHeaderContainer(
+              child: Column(
+                children: [
+                  // AppBar
+                  const CustomHomeAppbar(),
+                  const SizedBox(height: CustomSizes.spaceEtwSections),
+
+                  // Search bar
+                  SearchContainer(
+                    text: 'Search in Store',
+                    onTap: () { Get.to(() => const Search()); },
+                  ),
+                  const SizedBox(height: CustomSizes.spaceEtwSections),
+
+                  // Categories heading
+                  const Padding(
+                    padding: EdgeInsets.only(left: CustomSizes.defaultSpace),
+                    child: Column(
+                      children: [
+                        SectionHeading(
+                          title: 'Categories',
+                          showActionButton: false,
+                          textColor: Colors.white,
+                        ),
+                        SizedBox(height: CustomSizes.spaceBtwItems),
                       ],
                     ),
-                    const SizedBox(height: CustomSizes.spaceEtwSections),
-                    /// Heading
-                    SectionHeading(
-                      title: 'Popular Products',
-                      onPressed: () => Get.to(() => const AllProducts()),
-                    ),
-                    const SizedBox(height: CustomSizes.spaceBtwItems),
-                    /// Wrapping ListView with a fixed height using SizedBox
-                   GridLayout(itemCount:controller.productModel.length,
-                       itemBuilder: (context, index)=> ProductCartVertical(index: index,)
-                    // SizedBox(
-                    //   height: 300, ///test test
-                    //   child: ListView.separated(
-                    //     itemBuilder: (context, index) =>  ProductCartVertical(index: 0,),
-                    //     separatorBuilder: (context, index) => const SizedBox(width: 20),
-                    //     itemCount: controller.productModel.length,
-                    //   ),
-                      //   child:  GridLayout(itemCount: 4, itemBuilder: (_,index)=>const ProductCartVertical(index: 0,))
-                      //   child:  GridLayout(itemCount: 4, itemBuilder: (_,index)=>const ProductCartVertical(index: 0,))
-                    ),
-                  ],
-                ),
+                  ),
+
+                  // Categories
+                  const HomeCategories(),
+                  const SizedBox(height: CustomSizes.spaceEtwSections),
+                ],
               ),
-            ],
-          ),
+            ),
+
+            // Main content area with padding
+            Padding(
+              padding: const EdgeInsets.all(CustomSizes.defaultSpace),
+              child: Column(
+                children: [
+                  // Promo slider
+                  Obx(() {
+                    if (controller.banners.isEmpty) {
+                      return const Center(child: CircularProgressIndicator());
+                    } else {
+                      return PromoSlider(banners: controller.banners);
+                    }
+                  }),
+                  const SizedBox(height: CustomSizes.spaceEtwSections),
+
+                  // Popular products heading
+                  SectionHeading(
+                    title: 'Popular Products',
+                    onPressed: () => Get.to(() => const AllPopularProduct()),
+                  ),
+                  const SizedBox(height: CustomSizes.spaceBtwItems),
+
+                  // Popular products grid
+                  Obx(() {
+                    if (controller.bestSellingProducts.isEmpty) {
+                      return const Center(child: CircularProgressIndicator());
+                    } else {
+                      return GridLayout(
+                        itemCount: controller.bestSellingProducts.length - 3,
+                        itemBuilder: (context, index) {
+                          return ProductCartVertical(
+                            product: controller.bestSellingProducts[index],
+                          );
+                        },
+                      );
+                    }
+                  }),
+                ],
+              ),
+            ),
+          ],
         ),
+      ),
     );
   }
 }

@@ -12,14 +12,16 @@ class SocialButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller= Get.put(LoginController());
-    return Row (
+    final controller = Get.put(LoginController());
+    return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          decoration: BoxDecoration (border: Border.all(color: CustomColors.grey), borderRadius: BorderRadius.circular(100)),
+          decoration: BoxDecoration(
+              border: Border.all(color: CustomColors.grey),
+              borderRadius: BorderRadius.circular(100)),
           child: IconButton(
-            onPressed: () =>controller.googleSignIn(),
+            onPressed: () => controller.googleSignIn(),
             icon: const Image(
               width: CustomSizes.iconMd,
               height: CustomSizes.iconMd,
@@ -40,7 +42,6 @@ class SocialButtons extends StatelessWidget {
         //   ),
         // ),
       ],
-
     );
   }
 }

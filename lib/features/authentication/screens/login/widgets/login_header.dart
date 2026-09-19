@@ -14,21 +14,21 @@ class LoginHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = CustomHelperFunctions.isDarkMode(context);
 
-    return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-           Image(
-            height: 120,
-              image: AssetImage(dark ? CustomImages.darkAppLogo : CustomImages.lightAppLogo)
-              // image: AssetImage(CustomImages.facebook)
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Image(
+          height: 120,
+          image: AssetImage(
+              dark ? CustomImages.darkAppLogo : CustomImages.lightAppLogo)
+          // image: AssetImage(CustomImages.facebook)
           ),
-          const SizedBox(height: CustomSizes.lg),
-          Text(CustomTexts.loginTitle,
-              style: Theme.of(context).textTheme.headlineMedium ,),
-          const SizedBox(height: CustomSizes.md),
-          Text(CustomTexts.loginSubTitle,
-              style: Theme.of(context).textTheme.bodyMedium),
-        ]);
+      const SizedBox(height: CustomSizes.lg),
+      Text(
+        CustomTexts.loginTitle,
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
+      const SizedBox(height: CustomSizes.md),
+      Text(CustomTexts.loginSubTitle,
+          style: Theme.of(context).textTheme.bodyMedium),
+    ]);
   }
 }
-

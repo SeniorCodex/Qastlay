@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:qastlay/common/widgets/appbar/appbar.dart';
 import 'package:qastlay/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:qastlay/features/shop/screens/store/widgets/category_tab.dart';
@@ -7,6 +8,7 @@ import '../../../../common/widgets/custom_shapes/container/search_container.dart
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/functions/helper_function.dart';
+import '../search/search.dart';
 
 class Store extends StatelessWidget {
   const Store({super.key});
@@ -44,41 +46,52 @@ class Store extends StatelessWidget {
                     child: ListView(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      children: const [
+                      children:  [
                         /// Search bar
-                        SizedBox(height: CustomSizes.spaceBtwItems),
+                        const SizedBox(height: CustomSizes.spaceBtwItems),
                         SearchContainer(
                             text: 'Search in Store',
                             showBorder: true,
                             showBackground: false,
-                            padding: EdgeInsets.zero),
-                        SizedBox(height: CustomSizes.spaceEtwSections),
+                            padding: EdgeInsets.zero,
+                          onTap:() {Get.to(() => const Search());},
 
+                        ),
+                        const SizedBox(height: CustomSizes.spaceEtwSections),
                       ],
                     ),
                   ),
+
                   ///tabs
                   bottom: const CustomTabBar(
                     tabs: [
-                      Tab(child: Text('Laptops'),),
-                      Tab(child: Text('Pc'),),
-                      Tab(child: Text('Externals'),),
-                      Tab(child: Text('Mobile'),),
-                      Tab(child: Text('Tablets'),),
+                      Tab(
+                        child: Text('Laptops'),
+                      ),
+                      Tab(
+                        child: Text('Pc'),
+                      ),
+                      Tab(
+                        child: Text('Externals'),
+                      ),
+                      Tab(
+                        child: Text('Mobile'),
+                      ),
+                      Tab(
+                        child: Text('Tablets'),
+                      ),
                     ],
                   ),
                 ),
               ];
             },
-            body:const TabBarView(
-              children: [
-                CategoryTab(),
-                CategoryTab(),
-                CategoryTab(),
-                CategoryTab(),
-                CategoryTab(),
-                ]
-            ),
+            body: const TabBarView(children: [
+              CategoryTab(categoryId: 1, ),
+              CategoryTab(categoryId: 2,),
+              CategoryTab(categoryId: 5),
+              CategoryTab(categoryId: 3),
+              CategoryTab(categoryId: 4,),
+            ]),
           )),
     );
   }

@@ -6,6 +6,8 @@ class HomeController extends GetxController {
   final HomeViewModel controller = Get.put(HomeViewModel());
   static HomeController get instance => Get.find();
   final carousalCurrentIndex = 0.obs;
+  final hideHeart = true.obs;
+
 
   void updatePageIndicator (index) {
     carousalCurrentIndex.value = index;

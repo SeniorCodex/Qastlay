@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class ProductPriceText extends StatelessWidget {
   const ProductPriceText({
     super.key,
-    this.currencySign = '\$',
+    this.currencySign = "SDG", // Escape the backslash with another backslash
     required this.price,
     this.isLarge = false,
     this.maxLines = 1,

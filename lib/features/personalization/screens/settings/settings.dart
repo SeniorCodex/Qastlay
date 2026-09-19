@@ -10,70 +10,112 @@ import '../../../../common/widgets/list_titles/settings_menu_title.dart';
 import '../../../../common/widgets/list_titles/user_profile_title.dart';
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
+import '../../../shop/controllers/cart_controller.dart';
+import '../../../shop/controllers/order_controller.dart';
 import '../../../shop/screens/cart/cart.dart';
 import '../../../shop/screens/order/order.dart';
 import '../about_us/about_us.dart';
 import '../address/address.dart';
+import '../notifications/notifications.dart';
+import '../tracking/installment_tracking.dart';
+
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Lazy initialization of controllers
+    Get.lazyPut(() => OrderController());
+    Get.lazyPut(() => CartController());
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
-            ///header
-            PrimaryHeaderContainer(child: Column(
-              children: [
-               CustomAppbar(title: Text('Account',style: Theme.of(context).textTheme.headlineSmall!.apply(color: CustomColors.white,),)),
-
-            /// User Profile Card
-                 UserProfileTitle(onPressed:()=>Get.to(() => const ProfileScreen()), ),
-                const SizedBox(height: CustomSizes.spaceBtwItems),
-              ],
-            )),
-
-            ///body
-              Padding(
-                padding: const EdgeInsets.all(CustomSizes.defaultSpace),
+            // Header
+            PrimaryHeaderContainer(
               child: Column(
                 children: [
-                  /// -- Account Settings
-                  const SectionHeading(title: 'Account Settings',showActionButton: false,),
+                  CustomAppbar(
+                    title: Text(
+                      'Account',
+                      style: Theme.of(context).textTheme.headlineSmall!.apply(color: CustomColors.white),
+                    ),
+                  ),
+                  // User Profile Card
+                  UserProfileTitle(onPressed: () => Get.to(() => const ProfileScreen())),
+                  const SizedBox(height: CustomSizes.spaceEtwSections),
+                ],
+              ),
+            ),
+            // Body
+            Padding(
+              padding: const EdgeInsets.all(CustomSizes.defaultSpace),
+              child: Column(
+                children: [
+                  // -- Account Settings
+                  const SectionHeading(title: 'Account Settings', showActionButton: false),
                   const SizedBox(height: CustomSizes.sm),
-                   SettingsMenuTitle(icon: Iconsax.safe_home, title: 'My Addresses', subTitle: 'Set shopping delivery address ',
-                     onTap:() => Get.to(() => const UserAddressScreen()), ),
-                   SettingsMenuTitle(icon: Iconsax.shopping_cart, title: 'My Cart', subTitle: 'Add, remove products and move to checkout',
-                     onTap:() => Get.to(() => const CartScreen()),),
-
-                   SettingsMenuTitle (icon: Iconsax.bag_tick, title: 'My Orders', subTitle: 'In-progress and Completed Orders',
-                       onTap:() => Get.to(() => const OrderScreen()),),
-                   SettingsMenuTitle (icon: Iconsax.notification, title: 'Notifications', subTitle: 'Set any kind of notification me',onTap:(){},),
-
-               /// -- App Settings
+                  SettingsMenuTitle(
+                    icon: Iconsax.safe_home,
+                    title: 'My Addresses',
+                    subTitle: 'Set Your addresses',
+                    onTap: () => Get.to(() => const UserAddressScreen()),
+                  ),
+                  SettingsMenuTitle(
+                    icon: Iconsax.shopping_cart,
+                    title: 'My Cart',
+                    subTitle: 'Add, remove products and move to checkout',
+                    onTap: () => Get.to(() => const CartScreen()),
+                  ),
+                  SettingsMenuTitle(
+                    icon: Iconsax.bag_tick,
+                    title: 'My Orders',
+                    subTitle: 'In-progress and Completed Orders',
+                    onTap: () => Get.to(() => OrderScreen()),
+                  ),
+                  SettingsMenuTitle(
+                    icon: Iconsax.money,
+                    title: 'Installment Tracking',
+                    subTitle: 'Track the installments you have paid',
+                    onTap: () => Get.to(() => const InstallmentTrackingScreen ()),
+                  ),
+                  SettingsMenuTitle(
+                    icon: Iconsax.notification,
+                    title: 'Notifications',
+                    subTitle: 'Set any kind of notification me',
+                    onTap: () => Get.to(() =>  NotificationScreen()),
+                    // onTap: () => Get.to(() => const PaymentScreen()),
+                  ),
+                  // -- App Settings
                   const SizedBox(height: CustomSizes.spaceBtwItems),
-                   const SectionHeading (title: 'App Settings', showActionButton: false),
+                  const SectionHeading(title: 'App Settings', showActionButton: false),
                   const SizedBox(height: CustomSizes.spaceBtwItems),
                   SettingsMenuTitle(
                     icon: Iconsax.people,
                     title: 'About Us',
                     subTitle: 'All information about component',
-                      onTap:() => Get.to(() => const AboutUsScreen())
+                    onTap: () => Get.to(() => const AboutUsScreen()),
                   ),
                   const SizedBox(height: CustomSizes.spaceBtwItems),
                   SizedBox(
                     width: double.infinity,
-                    child: OutlinedButton(onPressed:() => AuthenticationRepository.instance.logout(), child: const Text('Logout'),),
+                    child: OutlinedButton(
+                      onPressed: () => AuthenticationRepository.instance.logout(),
+                      child: const Text('Logout'),
+                    ),
                   ),
-                  const SizedBox(height: CustomSizes.spaceBtwItems ),
+                  const SizedBox(height: CustomSizes.spaceBtwItems),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),
     );
   }
 }
+
+
+

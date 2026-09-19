@@ -1,23 +1,21 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:qastlay/features/shop/controllers/home_controller.dart';
+import 'package:get/get.dart';
 import '../../../../../common/widgets/custom_shapes/container/circular_container.dart';
 import '../../../../../common/widgets/images/rounded_image.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
-import 'package:get/get.dart';
+import '../../../models/banner_model.dart';
+import '../../../models/home_view_model.dart';
 
 class PromoSlider extends StatelessWidget {
-  const PromoSlider({
-    super.key,
-    required this.banners,
-  });
+  const PromoSlider({super.key, required this.banners});
 
-  final List<String> banners;
+  final List<BannerModel> banners;
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(HomeController());
+    final controller = Get.find<HomeViewModel>();
 
     return Column(
       children: [
@@ -28,10 +26,10 @@ class PromoSlider extends StatelessWidget {
           ),
           items: banners.map((banner) {
             // Determine if the banner is an asset or a network image
-            bool isAsset = banner.startsWith('assets/');
+            bool isAsset = banner.image.startsWith('assets/');
             return RoundedImage(
-              imageUrl: isAsset ? null : banner, // Use null for network check
-              assetImage: isAsset ? banner : null, // Use asset for assets
+              imageUrl: isAsset ? null : banner.image,  // Use null for network check
+              assetImage: isAsset ? banner.image : null,  // Use asset for assets
             );
           }).toList(),
         ),

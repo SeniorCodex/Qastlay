@@ -9,7 +9,7 @@ class SectionHeading extends StatelessWidget {
     this.showActionButton = true,
     this.onPressed,
   });
-  final String title,buttonTitle;
+  final String title, buttonTitle;
   final Color? textColor;
   final bool showActionButton;
   final void Function()? onPressed;
@@ -19,10 +19,18 @@ class SectionHeading extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title,style: Theme.of(context).textTheme.headlineSmall!.apply(color: textColor),
-          maxLines: 1
-          ,overflow: TextOverflow.ellipsis,),
-        if(showActionButton)TextButton(onPressed:onPressed, child: Text(buttonTitle)),
-      ],);
+        Text(
+          title,
+          style: Theme.of(context)
+              .textTheme
+              .headlineSmall!
+              .apply(color: textColor),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        if (showActionButton)
+          TextButton(onPressed: onPressed, child: Text(buttonTitle)),
+      ],
+    );
   }
 }

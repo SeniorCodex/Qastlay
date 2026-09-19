@@ -34,7 +34,7 @@ class TLoaders {
     );
   }
 
-  static successSnackBar({required title, message = '', duration = 3}) {
+  static successSnackBar({required title, message = '', duration = 1}) {
     Get.snackbar(
       title,
       message,
@@ -49,7 +49,7 @@ class TLoaders {
     );
   }
 
-  static warningSnackBar({required title, message = '', duration = ''}) {
+  static warningSnackBar({required title, message = '', duration = '', snackPosition = SnackPosition.BOTTOM}) {
     Get.snackbar(
       title,
       message,
@@ -57,8 +57,8 @@ class TLoaders {
       shouldIconPulse: true,
       colorText: CustomColors.white,
       backgroundColor: Colors.orange,
-      snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 3),
+      snackPosition: snackPosition,
+      duration: const Duration(seconds: 1),
       margin: const EdgeInsets.all(20),
       icon: const Icon(Iconsax.warning_2, color: CustomColors.white),
     );
@@ -73,7 +73,7 @@ class TLoaders {
       colorText: CustomColors.white,
       backgroundColor: Colors.red.shade600,
       snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 3),
+      duration: const Duration(seconds: 1),
       margin: const EdgeInsets.all(20),
       icon: const Icon(Iconsax.warning_2, color: CustomColors.white),
     );

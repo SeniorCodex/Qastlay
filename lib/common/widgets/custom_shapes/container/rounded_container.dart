@@ -12,6 +12,7 @@ class RoundedContainer extends StatelessWidget {
     this.padding,
     this.showBorder = false,
     this.radius = CustomSizes.cardRadiusLg,
+    // this.radius = 0,
     this.backgroundColor = CustomColors.white,
     this.borderColor = CustomColors.borderPrimary,
   });

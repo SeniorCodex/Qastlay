@@ -1,7 +1,6 @@
 import 'package:logger/logger.dart';
 
 class CustomLoggerHelper {
-
   static final Logger _logger = Logger(
     printer: PrettyPrinter(),
 

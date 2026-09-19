@@ -17,28 +17,35 @@ class CustomHomeAppbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(UserController());
     return CustomAppbar(
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-            const SizedBox(height: CustomSizes.xs,),
-            Text(CustomTexts.homeAppbarTitle, style: Theme.of(context).textTheme.labelMedium!.apply(color: CustomColors.grey)),
-            // const SizedBox(height: CustomSizes.xs,),
-          Obx(() {
-            if (controller.profileLoading.value) {
-              // Display a shimmer loader while user profile is being loaded
-              return const TShimmerEffect(width: 80, height: 15);
-            }else {
-              return Text(controller.user.value.fullName, style: Theme
-                  .of(context).textTheme.headlineSmall!.apply(color: CustomColors.white));
-            }}),
-            ]),
-            actions: [
-              CartCounterIcon(onPressed: () {}, iconColor: CustomColors.white,),
-        ],);
-
+      title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const SizedBox(
+          height: CustomSizes.xs,
+        ),
+        Text(CustomTexts.homeAppbarTitle,
+            style: Theme.of(context)
+                .textTheme
+                .labelMedium!
+                .apply(color: CustomColors.grey)),
+        // const SizedBox(height: CustomSizes.xs,),
+        Obx(() {
+          if (controller.profileLoading.value) {
+            // Display a shimmer loader while user profile is being loaded
+            return const TShimmerEffect(width: 80, height: 15);
+          } else {
+            return Text(controller.user.value.fullName,
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall!
+                    .apply(color: CustomColors.white));
+          }
+        }),
+      ]),
+      actions: [
+        CartCounterIcon(
+          onPressed: () {},
+          iconColor: CustomColors.white,
+        ),
+      ],
+    );
   }
 }
-
-
-
-

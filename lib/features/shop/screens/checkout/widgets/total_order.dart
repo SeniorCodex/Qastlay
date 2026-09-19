@@ -5,7 +5,7 @@ class TotalOrder extends StatelessWidget {
     super.key,
     required this.text,
     required this.price,
-    this.currencySign = '\$',
+    this.currencySign = 'SDG ',
   });
   final String text;
   final String currencySign, price;

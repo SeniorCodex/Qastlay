@@ -54,7 +54,7 @@ class SignupController extends GetxController {
         username: username.text.trim(),
         email: email.text.trim(),
         phoneNumber: phoneNumber.text.trim(),
-        profilePicture: '',
+        ProfilePicture: '',
       );
 
       final userRepository = Get.put(UserRepository());

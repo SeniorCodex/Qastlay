@@ -1,42 +1,45 @@
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
+import 'package:get/get.dart';
 import 'package:qastlay/common/widgets/products/products_cart/product_cart_vertical.dart';
-import '../../../../features/shop/models/home_view_model.dart';
-import '../../../../utils/constants/sizes.dart';
-import '../../layouts/grid_layout.dart';
+import 'package:qastlay/features/shop/models/home_view_model.dart';
+import 'package:qastlay/common/widgets/layouts/grid_layout.dart';
+import 'package:qastlay/features/shop/models/product_model.dart';
 
 class SortableProducts extends StatelessWidget {
-  const SortableProducts({super.key});
+  final int categoryId;
+
+  const SortableProducts({super.key, required this.categoryId});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        /// Dropdown
-        // DropdownButtonFormField(
-        //   decoration: const InputDecoration(prefixIcon: Icon(Iconsax.sort)),
-        //   onChanged: (value) {},
-        //   items: [
-        //     'Name',
-        //     'Higher Price',
-        //     'Lower Price',
-        //     'Newest',
-        //   ]
-        //       .map((option) =>
-        //           DropdownMenuItem(value: option, child: Text(option)))
-        //       .toList(),
-        // ),
+    final HomeViewModel controller = Get.find<HomeViewModel>();
 
-        const SizedBox(height: CustomSizes.spaceEtwSections),
+    return FutureBuilder<void>(
+      future: controller.fetchProductsByCategoryId(categoryId.toString()),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        } else if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        } else {
+          return Obx(() {
+            final List<ProductModel> filteredProducts = controller.productFilteredModel;
 
-        /// Products
-        ///  GridLayout(itemCount:controller.productModel.length,
-        GridLayout(itemCount:controller.productModel.length,
-           itemBuilder: (context, index)=> ProductCartVertical(index: index,))
-        // GridLayout(
-        //     itemCount: 8,
-        //     itemBuilder: (_, index) => const ProductCartVertical(index: 0,))
-      ],
+            if (filteredProducts.isEmpty) {
+              return const Center(
+                child: Text('No products available for this category'),
+              );
+            }
+
+            return GridLayout(
+              itemCount: filteredProducts.length,
+              itemBuilder: (context, index) {
+                return ProductCartVertical(product: filteredProducts[index]);
+              },
+            );
+          });
+        }
+      },
     );
   }
 }

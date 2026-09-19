@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:qastlay/utils/functions/helper_function.dart';
 import '../../../../features/shop/models/home_view_model.dart';
+import '../../../../features/shop/models/product_model.dart';
 import '../../../../features/shop/screens/products/product_details/product_detail.dart';
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
+import '../../../../utils/popups/loaders.dart';
 import '../../../styles/shadows.dart';
 import '../../custom_shapes/container/rounded_container.dart';
 import '../../icons/circular_icon.dart';
@@ -13,11 +15,16 @@ import 'package:get/get.dart';
 import '../../texts/product_price_text.dart';
 import '../../texts/product_title_text.dart';
 
-
 class ProductCartVertical extends StatelessWidget {
-  final int index; // Add index as a parameter
+  // final int index;
+  final ProductModel product;
+  static final cartController = Get.find<HomeViewModel>();
 
-  const ProductCartVertical({super.key, required this.index});
+  const ProductCartVertical({
+    super.key,
+    required this.product,
+  });
+
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +32,7 @@ class ProductCartVertical extends StatelessWidget {
 
     return GetBuilder<HomeViewModel>(
       builder: (controller) => GestureDetector(
-        onTap: () => Get.to(() =>  ProductDetailScreen(index: index,)),
+        onTap: () => Get.to(() => ProductDetailScreen(product: product,)),
         child: Container(
           width: 180,
           padding: const EdgeInsets.all(1),
@@ -39,24 +46,47 @@ class ProductCartVertical extends StatelessWidget {
               /// Thumbnail, Wishlist Button, Discount Tag
               RoundedContainer(
                 height: 160,
-                padding: const EdgeInsets.all(CustomSizes.sm),
+                padding: const EdgeInsets.all(CustomSizes.md),
                 backgroundColor: dark ? CustomColors.dark : CustomColors.light,
-                child:  Stack(
+                child: Stack(
                   children: [
-                    ///  Image
+                    /// Image
                     Center(
                       child: RoundedImage(
-                        imageUrl:controller.productModel[index].image,
+                        imageUrl: product.image,
                         applyImageRadius: true,
                       ),
                     ),
+
                     /// Favourite Icon Button
-                    const Positioned(
+                    Positioned(
                       right: 0,
                       top: 0,
-                      child: CircularIcon(
-                        icon: Iconsax.heart5,
-                        color: Colors.red,
+                      child: Obx(
+                            () => CircularIcon(
+                          color: controller.favoriteItems.contains(product)
+                              ? Colors.red
+                              : Colors.grey,
+                          onPressed: () {
+                            if (controller.favoriteItems.contains(product)) {
+                              controller.removeFromFavorite(product);
+                              TLoaders.warningSnackBar(
+                                  title: 'Remove from Favorite Items!',
+                                  message:
+                                  '${product.name} remove from your Favorite Items!');
+                            } else {
+                              controller.addToFavorite(product);
+                              TLoaders.successSnackBar(
+                                  title: 'Added to Favorite Items!',
+                                  message:
+                                  '${product
+                                      .name} added to your Favorite Items!');
+                            }
+                          },
+                          icon: controller.favoriteItems.contains(product)
+                              ? Iconsax.heart5
+                              : Iconsax.heart,
+                        ),
                       ),
                     ),
                   ],
@@ -71,14 +101,14 @@ class ProductCartVertical extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ProductTitleText(
-                      title: controller.productModel[index].name, // Access product data using index
+                      title: product.name,
                       smallSize: true,
                     ),
                     const SizedBox(height: CustomSizes.spaceBtwItems / 2),
                     Row(
                       children: [
                         Text(
-                          controller.productModel[index].brand, // Access brand data
+                          product.brand,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.labelMedium,
                         ),
@@ -100,7 +130,7 @@ class ProductCartVertical extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: CustomSizes.sm),
                     child: ProductPriceText(
-                      price: controller.productModel[index].price, // Access price data
+                      price: product.price.toString(),
                       isLarge: true,
                     ),
                   ),
@@ -109,15 +139,22 @@ class ProductCartVertical extends StatelessWidget {
                       color: CustomColors.dark,
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(CustomSizes.cardRadiusMd),
-                        bottomRight: Radius.circular(CustomSizes.productImageRadius),
+                        bottomRight:
+                        Radius.circular(CustomSizes.productImageRadius),
                       ),
                     ),
-                    child: const SizedBox(
+                    child: SizedBox(
                       width: CustomSizes.iconLg * 1.2,
                       height: CustomSizes.iconLg * 1.2,
-                      child: Icon(Iconsax.shopping_cart, color: CustomColors.white),
+                      child: IconButton(
+                        icon: const Icon(Iconsax.shopping_cart),
+                        color: CustomColors.white,
+                        onPressed: () {
+                          cartController.addToCart(product);
+                        },
+                      ),
                     ),
-                  ),
+                  )
                 ],
               ),
             ],

@@ -8,6 +8,7 @@ import '../../../../common/widgets/login_signup/social_buttons.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/functions/helper_function.dart';
 
+
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
@@ -21,11 +22,16 @@ class LoginScreen extends StatelessWidget {
           child: Column(
             children: [
               LoginHeader(),
+
               ///Form
               LoginForm(),
-            /// Divider
-               FormDivider(dividerText: CustomTexts.orSignInWith,),
-          /// Footer
+
+              /// Divider
+              FormDivider(
+                dividerText: CustomTexts.orSignInWith,
+              ),
+
+              /// Footer
               SizedBox(height: CustomSizes.spaceEtwSections),
               SocialButtons()
             ],
@@ -35,10 +41,3 @@ class LoginScreen extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-

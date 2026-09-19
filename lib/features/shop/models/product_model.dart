@@ -1,107 +1,73 @@
-// import 'package:flutter/cupertino.dart';
-// import '../../../utils/functions/extenstion.dart';
-// class ProductModel {
-//   static const ID = "id";
-//   static const IMAGE = "image";
-//   static const NAME = "name";
-//   static const BRAND = "brand";
-//   static const PRICE = "price";
-//
-//   String? id;
-//   String? image;
-//   String? name;
-//   String? brand;
-//   double? price;
-//
-//   ProductModel({
-//     this.id,
-//     this.image,
-//     this.name,
-//     this.brand,
-//     this.price,
-//   });
-//
-//   ProductModel.fromMap(Map<String, dynamic> data)
-//       : id = data[ID],
-//         image = data[IMAGE],
-//         name = data[NAME],
-//         brand = data[BRAND],
-//         price = _parsePrice(data[PRICE]);
-//
-//   static double? _parsePrice(dynamic priceData) {
-//     if (priceData is num) {
-//       return priceData.toDouble();
-//     } else if (priceData is String) {
-//       return double.tryParse(priceData);
-//     }
-//     return null; // Return null if priceData is not a number or a string
-//   }
-// }
-
-
-
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get.dart';
 
 class ProductModel {
+  final int id;
   final String name;
   final String image;
   final String description;
-  final String price;
+  final double price;
   final String brand;
-  //final Color color;
+  final int categoryId;
+  int quantity;
+  bool isBestSelling;
+  RxBool hideHeart;
 
-  ProductModel(this.brand, {
+  // Constructor
+  ProductModel({
+    required this.id,
     required this.name,
     required this.image,
     required this.description,
-    //required this.color,
     required this.price,
-  });
+    required this.brand,
+    required this.categoryId,
+    this.quantity = 1,
+    this.isBestSelling = false,
+    bool hideHeart = false,
+  }) : hideHeart = RxBool(hideHeart);
 
-  ProductModel.fromJson(Map<dynamic, dynamic> map)
-      : name = map['name'] ?? 'Unknown',
-        image = map['image'] ?? '',
-        description = map['description'] ?? 'No description available',
-        brand = map['brand'] ?? 'No brand available',
-        price = map['price']?.toString() ?? '0.0';
-        //color = HexColor.fromHex(map['color']); // Ensure color conversion is valid
+  // Factory constructor for creating a ProductModel from JSON
+  factory ProductModel.fromJson(Map<String, dynamic> json) {
+    return ProductModel(
+      id: json['id'] is int ? json['id'] : int.tryParse(json['id'].toString()) ?? 0,
+      name: json['name'] ?? '',
+      image: json['image'] ?? '',
+      description: json['description'] ?? '',
+      price: json['price'] is double ? json['price'] : double.tryParse(json['price'].toString()) ?? 0.0,
+      brand: json['brand'] ?? '',
+      categoryId: json['categoryId'] is int ? json['categoryId'] : int.tryParse(json['categoryId'].toString()) ?? 0,
+      quantity: json['quantity'] ?? 1,
+      hideHeart: json['hideHeart'] ?? false,
+      isBestSelling: json['isBestSelling'] ?? false,
+    );
+  }
 
+  // Factory constructor to create a ProductModel from Firestore document snapshot
+  factory ProductModel.fromDocumentSnapshot(DocumentSnapshot doc) {
+    final data = doc.data() as Map<String, dynamic>;
+    return ProductModel.fromJson(data);
+  }
+
+  // Method to convert the ProductModel to JSON/Map<String, dynamic> for Firestore
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'name': name,
+      'name_lowercase': name.toLowerCase(),
       'image': image,
       'description': description,
-      //'color': color.toHex(),  // Assuming you have a method to convert Color to hex
       'price': price,
       'brand': brand,
+      'categoryId': categoryId,
+      'quantity': quantity,
+      'hideHeart': hideHeart.value,
+      'isBestSelling': isBestSelling,
     };
   }
- }
-// class ProductModel {
-//   String? id;
-//   String? name;
-//   double? price;
-//   String? description;
-//
-//   // Constructor
-//   ProductModel({this.id, this.name, this.price, this.description});
-//
-//   // fromJson method to convert Firestore data to a ProductModel instance
-//   factory ProductModel.fromJson(Map<String, dynamic> json) {
-//     return ProductModel(
-//       id: json['id'] as String?,
-//       name: json['name'] as String?,
-//       price: (json['price'] as num?)?.toDouble(),
-//       description: json['description'] as String?,
-//     );
-//   }
-//
-//   // You can also add a toJson method if you need it for saving data
-//   Map<String, dynamic> toJson() {
-//     return {
-//       'id': id,
-//       'name': name,
-//       'price': price,
-//       'description': description,
-//     };
-//   }
-// }
+}
+
+// Sample products list
+List<ProductModel> products = [];
+

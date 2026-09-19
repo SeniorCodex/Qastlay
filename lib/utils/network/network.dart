@@ -3,7 +3,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:qastlay/utils/popups/loaders.dart';
-
+import 'package:connectivity_plus_platform_interface/src/enums.dart';
 /// Manages the network connectivity status and provides methods to check and handle connectivity changes.
 class NetworkManager extends GetxController {
   static NetworkManager get instance => Get.find();
@@ -37,7 +37,7 @@ class NetworkManager extends GetxController {
       } else {
         return true;
       }
-    } on PlatformException catch (e) {
+    } on PlatformException {
       return false;
     }
   }

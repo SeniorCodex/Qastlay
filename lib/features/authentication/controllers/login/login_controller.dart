@@ -2,14 +2,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:qastlay/data/repositories/authentication/repositories_authentication.dart';
+import 'package:qastlay/features/authentication/screens/login/login.dart';
 import 'package:qastlay/features/personalization/controllers/user_controller.dart';
 import 'package:qastlay/utils/constants/image_strings.dart';
 import 'package:qastlay/utils/network/network.dart';
 import 'package:qastlay/utils/popups/full_screen_loader.dart';
 import 'package:qastlay/utils/popups/loaders.dart';
+import 'package:firebase_auth/firebase_auth.dart'; // Import FirebaseAuth
 
 class LoginController extends GetxController {
-
   /// Variables
   final rememberMe = false.obs;
   final hidePassword = false.obs;
@@ -21,8 +22,8 @@ class LoginController extends GetxController {
 
   @override
   void onInit() {
-    email.text = localStorage.read('REMEMBER_ME_EMAIL');
-    password.text = localStorage.read('REMEMBER_ME_PASSWORD');
+    email.text = localStorage.read('REMEMBER_ME_EMAIL') ?? '';
+    password.text = localStorage.read('REMEMBER_ME_PASSWORD') ?? '';
     super.onInit();
   }
 
@@ -30,7 +31,8 @@ class LoginController extends GetxController {
   Future<void> emailAndPasswordSignIn() async {
     try {
       // Start Loading
-      TFullScreenLoader.openLoadingDialog('Logging you in...', CustomImages.docerAnimation);
+      TFullScreenLoader.openLoadingDialog(
+          'Logging you in...', CustomImages.docerAnimation);
 
       // Check Internet Connectivity
       final isConnected = await NetworkManager.instance.isConnected();
@@ -52,45 +54,66 @@ class LoginController extends GetxController {
       }
 
       // Login user using Email & Password Authentication
-      final userCredentails = await AuthenticationRepository.instance.loginWithEmailAndPassword(email.text.trim(), password.text.trim());
+      final userCredentials = await AuthenticationRepository.instance
+          .loginWithEmailAndPassword(email.text.trim(), password.text.trim());
 
       // Remove Loader
       TFullScreenLoader.stopLoading();
 
       // Redirect
       AuthenticationRepository.instance.screenRedirect();
+    } on FirebaseAuthException catch (e) {
+      // Handle Firebase-specific errors
+      TFullScreenLoader.stopLoading();
+      if (e.code == 'user-not-found') {
+        TLoaders.errorSnackBar(title: 'Oh Snap', message: 'No user found for that email.');
+      } else if (e.code == 'wrong-password') {
+        TLoaders.errorSnackBar(title: 'Oh Snap', message: 'Wrong password provided.');
+      } else {
+        TLoaders.errorSnackBar(title: 'Oh Snap', message: e.toString());
+      }
+
+      // Return user to LoginScreen if login fails
+      Get.off(() => const LoginScreen());
     } catch (e) {
-      // TFullScreenLoader.stopLoading();
+      // Handle other errors
+      TFullScreenLoader.stopLoading();
       TLoaders.errorSnackBar(title: 'Oh Snap', message: e.toString());
+
+      // Return user to LoginScreen if login fails
+      Get.off(() => const LoginScreen());
     }
   }
 
   /// -- Google SignIn Authentication
   Future<void> googleSignIn() async {
     try {
-    // Start Loading
-      TFullScreenLoader.openLoadingDialog('Logging you in...', CustomImages.docerAnimation);
-    // Check Internet Connectivity
+      // Start Loading
+      TFullScreenLoader.openLoadingDialog(
+          'Logging in...', CustomImages.docerAnimation);
+      // Check Internet Connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
         TFullScreenLoader.stopLoading();
         return;
       }
       // Google Authentication
-      final userCredentials = await AuthenticationRepository.instance.signInWithGoogle();
+      final userCredentials =
+      await AuthenticationRepository.instance.signInWithGoogle();
 
-      //save user record
+      // Save user record
       await userController.saveUserRecord(userCredentials);
-      //remove loader
+      // Remove loader
       TFullScreenLoader.stopLoading();
-      //Redirect
+      // Redirect
       AuthenticationRepository.instance.screenRedirect();
-
     } catch (e) {
-      //remove loader
+      // Remove loader
       TFullScreenLoader.stopLoading();
-      TLoaders.errorSnackBar (title: 'Oh Snap', message: e.toString());
+      TLoaders.errorSnackBar(title: 'Oh Snap', message: e.toString());
+
+      // Return user to LoginScreen if login fails
+      Get.off(() => const LoginScreen());
     }
   }
-
 }

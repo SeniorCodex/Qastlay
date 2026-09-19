@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../../../common/widgets/custom_shapes/container/rounded_container.dart';
 import '../../../../../../utils/constants/colors.dart';
-import '../../../../../../utils/constants/sizes.dart';
 import '../../../../../../utils/functions/helper_function.dart';
 
 class DataTableWidget extends StatelessWidget {

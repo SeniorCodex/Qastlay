@@ -1,11 +1,15 @@
+import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:qastlay/data/repositories/authentication/repositories_authentication.dart';
 import 'package:qastlay/features/authentication/models/user_models.dart';
 import 'package:qastlay/utils/exceptions/firebase_exceptions.dart';
 import 'package:qastlay/utils/exceptions/format_exceptions.dart';
 import 'package:qastlay/utils/exceptions/platform_exceptions.dart';
+
 
 // Repository class for user-related operations.
 class UserRepository extends GetxController {
@@ -89,7 +93,6 @@ class UserRepository extends GetxController {
   }
 
   /// Function to remove user data from Firestore.
-
   Future<void> removeUserRecord(String userId) async {
     try {
       await _db.collection("Users").doc(userId).delete();
@@ -104,6 +107,22 @@ class UserRepository extends GetxController {
     }
   }
 
+  /// Upload any Image
+  Future<String> uploadImage(String path, XFile image) async {
+    try {
+      final ref = FirebaseStorage.instance.ref(path).child(image.name);
+      await ref.putFile (File(image.path));
+      final url = await ref.getDownloadURL();
+      return url;
+    } on FirebaseException catch (e) {
+      throw TFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const TFormatException();
+    } on PlatformException catch (e) {
+      throw TPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again';
+    }
+  }
 }
-
 

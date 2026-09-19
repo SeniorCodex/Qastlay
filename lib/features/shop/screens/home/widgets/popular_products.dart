@@ -11,11 +11,12 @@ import '../../../../../common/widgets/texts/product_price_text.dart';
 import '../../../../../common/widgets/texts/product_title_text.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
+import '../../../models/product_model.dart';
 import '../../products/product_details/product_detail.dart';
 
 class PopularProducts extends StatelessWidget {
-  const PopularProducts({super.key});
-
+  const PopularProducts({super.key, required this.product});
+  final ProductModel product;
   @override
   Widget build(BuildContext context) {
     final dark = CustomHelperFunctions.isDarkMode(context);
@@ -26,7 +27,7 @@ class PopularProducts extends StatelessWidget {
       builder: (HomeViewModel controller) => ListView.builder(
         itemCount: controller.productModel.length,
         itemBuilder: (context, index) => GestureDetector(
-          onTap: () => Get.to(() =>  ProductDetailScreen(index: index,)),
+          onTap: () => Get.to(() =>  ProductDetailScreen(product: product,)),
           child: Container(
             width: 180,
             padding: const EdgeInsets.all(1),
@@ -90,8 +91,8 @@ class PopularProducts extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: CustomSizes.sm),
+                    const Padding(
+                      padding: EdgeInsets.only(left: CustomSizes.sm),
                       child: ProductPriceText(
                         price: '0.00',
                         isLarge: true,

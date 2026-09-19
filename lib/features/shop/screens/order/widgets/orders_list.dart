@@ -4,90 +4,77 @@ import '../../../../../common/widgets/custom_shapes/container/rounded_container.
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/functions/helper_function.dart';
+import 'product_text.dart';
+import 'info_items.dart';
 
 class OrdersListItems extends StatelessWidget {
-  const OrdersListItems({super.key});
+  final String orderId;
+  final DateTime orderDate;
+  final List<Map<String, dynamic>> productDetails;
+
+  const OrdersListItems({
+    super.key,
+    required this.orderId,
+    required this.orderDate,
+    required this.productDetails,
+  });
+
   @override
   Widget build(BuildContext context) {
     final dark = CustomHelperFunctions.isDarkMode(context);
 
-    return ListView.separated(
-      itemCount: 6,
-      shrinkWrap: true,
-      separatorBuilder: (_,__) => const SizedBox(height: CustomSizes.spaceBtwItems),
-      itemBuilder: (_,index) =>RoundedContainer(
-          showBorder: true,
-          padding: const EdgeInsets.all(CustomSizes.md),
-          backgroundColor: dark ? CustomColors.dark : CustomColors.light,
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            /// -- Row 1
-            Row(children: [
-              /// 1 Icon
-              const Icon(Iconsax.ship),
-              const SizedBox(width: CustomSizes.spaceBtwItems / 2),
-
-              /// 2 Status & Date
-              Expanded(
-                child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Processing',
-                        style: Theme.of(context).textTheme.bodyLarge!.apply(
-                            color: CustomColors.primary, fontWeightDelta: 1),
-                      ),
-                      Text('87 Nov 2024',
-                          style: Theme.of(context).textTheme.headlineSmall),
-                    ]),
-              ),
-              IconButton(
-                  icon: const Icon(Iconsax.arrow_right_34, size: 18),
-                  onPressed: () {}),
-              // const SizedBox(height: CustomSizes.spaceBtwItems),
-              /// -- Row 2
-            ]),
-            const SizedBox(height: CustomSizes.spaceBtwItems ),
-
+    return RoundedContainer(
+      showBorder: true,
+      padding: const EdgeInsets.all(CustomSizes.md),
+      backgroundColor: dark ? CustomColors.dark : CustomColors.light,
+      child: Padding(
+        padding: const EdgeInsets.all(CustomSizes.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Row(
               children: [
-                  Expanded(
-                    child: Row(children: [
-                        /// 1 Icon
-                        const Icon(Iconsax.tag),
-                        const SizedBox(width: CustomSizes.spaceBtwItems / 2),
-                        /// 2 Status & Date
-                        Expanded(
-                          child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text('Order', style: Theme.of(context).textTheme.labelMedium),
-                                Text('[#256f2]', style: Theme.of(context).textTheme.titleMedium),
-                              ]),
-                        ),
-                    ]),
-                  ),
+                const Icon(Iconsax.ship, size: CustomSizes.iconMd),
+                const SizedBox(width: CustomSizes.spaceBtwItems / 2),
+                Text(
+                  'Products',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyLarge!
+                      .apply(color: CustomColors.primary, fontWeightDelta: 1),
+                ),
+              ],
+            ),
+            const SizedBox(height: CustomSizes.spaceBtwItems),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: productDetails.map((detail) => ProductText(
+                  text: '${detail['name']}'
+              )).toList(),
+            ),
+            const SizedBox(height: CustomSizes.spaceBtwItems),
+            Row(
+              children: [
                 Expanded(
-                  child: Row(children: [
-                    /// 1 Icon
-                    const Icon(Iconsax.calendar),
-                    const SizedBox(width: CustomSizes.spaceBtwItems / 2),
-                    /// 2 Status & Date
-                    Expanded(
-                      child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Shipping Date', style: Theme.of(context).textTheme.labelMedium),
-                            Text('03 Oct 2024', style: Theme.of(context).textTheme.titleMedium),
-                          ]),
-                    ),
-                  ]),
+                  child: InfoItem(
+                    icon: Iconsax.tag,
+                    label: 'Order ID',
+                    value: orderId,
+                  ),
+                ),
+                Expanded(
+                  child: InfoItem(
+                    icon: Iconsax.calendar,
+                    label: 'Order Date',
+                    value: '${orderDate.toLocal()}'.split(' ')[0], // Date only
+                  ),
                 ),
 
-      ])
-          ])),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

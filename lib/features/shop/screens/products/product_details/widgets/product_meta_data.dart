@@ -5,48 +5,50 @@ import '../../../../../../common/widgets/texts/product_title_text.dart';
 import '../../../../../../utils/constants/enums.dart';
 import '../../../../../../utils/constants/sizes.dart';
 import '../../../../../../utils/functions/helper_function.dart';
-import '../../../../models/home_view_model.dart';
+import '../../../../models/product_model.dart';
 
 class ProductMetaData extends StatelessWidget {
-  const ProductMetaData({super.key, required this.index});
-  final int index;
+  const ProductMetaData({super.key, required this.product, });
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
     final dark = CustomHelperFunctions.isDarkMode(context);
 
-    return  Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         /// Price & Sate Price
         ProductPriceText(
-          price:  controller.productModel[index].price,
-          isLarge: true,
+          price: product.price.toString(),
+          isLarge: false,
         ),
         const SizedBox(height: CustomSizes.spaceBtwItems / 1.5),
 
         /// Title
-        ProductTitleText(title: controller.productModel[index].name),
+        ProductTitleText(title:product.name),
         const SizedBox(height: CustomSizes.spaceBtwItems / 1.5),
-        BrandTitleWithVerifiedIcon (title: controller.productModel[index].brand, brandTextSize: TextSizes.medium),
+        BrandTitleWithVerifiedIcon(
+            title: product.brand,
+            brandTextSize: TextSizes.medium),
 
         /// Title
-        const Row(
-            children: [
-              // CircularImage (
-              //   image:CustomImages.google,
-              //   width: 32,
-              //   height: 32,
-              //   overlayColor:
-              //   CustomHelperFunctions.isDarkMode(
-              //       context)
-              //       ? CustomColors.white
-              //       : CustomColors.black,
-              // ),
-              SizedBox(width: 8,),
-            ]),
+        const Row(children: [
+          // CircularImage (
+          //   image:CustomImages.google,
+          //   width: 32,
+          //   height: 32,
+          //   overlayColor:
+          //   CustomHelperFunctions.isDarkMode(
+          //       context)
+          //       ? CustomColors.white
+          //       : CustomColors.black,
+          // ),
+          SizedBox(
+            width: 8,
+          ),
+        ]),
       ],
-
     );
   }
 }
