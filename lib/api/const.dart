@@ -1,0 +1,3 @@
+const String stripePublishableKey ='pk_test_51Q9EA9EIo7t94AnXAoh7AJ37BaUCjhCHYn5n57Dxjoxi2h4U6qnwnllof8u3mnVMvl8sLaaFixcqWijmrnPwQIiz007tfqTbr7';
+
+const String stripeSecretKey ='sk_test_51Q9EA9EIo7t94AnXB741mOdZUZXDrDHqOLBIyLmL0GRkp6zZ4V6zKPvCx5qTViEN71CeHuyBaRXnk8l9HHZuwGkq00X8MFqhzF' ;
