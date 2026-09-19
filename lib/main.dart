@@ -152,6 +152,7 @@ Future<void> main() async {
   Get.lazyPut(() => OrderController());
   Get.lazyPut(() => CartController());
   Get.lazyPut(() => CheckoutController());
+  //now
 
   runApp(const MyApp());
 }
