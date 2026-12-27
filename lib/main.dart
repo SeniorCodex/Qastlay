@@ -87,9 +87,17 @@ Future<void> main() async {
   await GetStorage.init();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
+  // Remove the splash logo automatically after a max of 3 seconds as a fallback safety net
+  Future.delayed(const Duration(seconds: 3), () {
+    FlutterNativeSplash.remove();
+  });
+
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
       .then((FirebaseApp app) {
     Get.put(AuthenticationRepository());
+  }).catchError((error) {
+    print("Firebase initialization error: $error");
+    FlutterNativeSplash.remove();
   });
 
   // Ensure we instantiate NotificationController to fetch notifications
